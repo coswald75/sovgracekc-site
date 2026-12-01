@@ -288,3 +288,28 @@ blockquote {
 @media (max-width: 860px) {
   .with-sidebar { grid-template-columns: 1fr; gap: 40px; }
 }
+
+/* Collapsed plain-text transcript under each sermon on /sermons/ */
+.sermon-transcript {
+  margin-top: 20px;
+  max-width: 64ch;
+}
+.sermon-transcript > summary {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.sermon-transcript > summary::-webkit-details-marker { display: none; }
+.sermon-transcript > summary::before { content: '▸ '; }
+.sermon-transcript[open] > summary::before { content: '▾ '; }
+.sermon-transcript .transcript-body {
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.sermon-transcript .transcript-body p { margin: 0 0 1.1em; }
