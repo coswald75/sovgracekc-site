@@ -37,6 +37,16 @@ import sermons from '../data/recent-sermons.json';
             <p style="font-family:var(--serif); font-size:1.05rem; max-width:64ch; margin-bottom:20px;">{s.thesis}</p>
             <audio controls preload="none" src={s.audio} style="width:100%; max-width:560px; display:block; margin-bottom:16px;"></audio>
             <a class="cta-link" href={s.page} target="_blank" rel="noopener" style="font-size:0.85rem;">Full sermon page</a>
+            {s.transcript && s.transcript.length > 0 && (
+              <details class="sermon-transcript">
+                <summary>Read the transcript</summary>
+                <div class="transcript-body">
+                  {s.transcript.map((para) => (
+                    <p>{para}</p>
+                  ))}
+                </div>
+              </details>
+            )}
           </article>
         ))}
       </div>
